@@ -5,14 +5,14 @@ Frappe app for importing ZKBioTime 9 attendance transactions into ERPNext Employ
 ## Install on a bench
 
 ```sh
-bench get-app <repository-url> --branch version-14
+bench get-app https://github.com/kirabelll/frappe-attendance.git --branch main
 bench --site <site> install-app frappe_attendance
 bench --site <site> migrate
 ```
 
-Configure **TAF Attendance Settings** in the Desk: BioTime URL, username and password, plus the Employee field that holds the BioTime employee code (defaults to `attendance_device_id`). Create/link ERPNext Employees before syncing; the integration deliberately does not create payroll employees implicitly.
+Configure **TAF Attendance Settings** in the Desk: BioTime URL, username and password, plus the Employee field that holds the BioTime employee code (defaults to `attendance_device_id`). Create/link ERPNext Employees before syncing; the integration deliberately does not create payroll employees implicitly. The repository currently has a `main` branch; `version-14` is the Frappe/ERPNext compatibility target, not a published branch in this app repository.
 
-Use **Fetch Employees** to preview BioTime employees, map their employee codes onto ERPNext Employee records, and then run **Sync Attendance**. Sync imports check-ins in chronological order and is safe to repeat: source transaction IDs are recorded to avoid duplicate imports. Frappe's scheduler can run the sync every minute when enabled in settings.
+Call `frappe_attendance.api.get_biotime_employees` to preview BioTime employees, map their employee codes onto ERPNext Employee records, and then call `frappe_attendance.api.sync_attendance`. Sync imports check-ins in chronological order and is safe to repeat: source transaction IDs are recorded to avoid duplicate imports. Frappe's scheduler can run the sync every minute when enabled in settings.
 
 Whitelisted methods under `/api/method/frappe_attendance.api` provide connection testing, employee listing/sync, attendance sync and summary retrieval. They require an authenticated Frappe user with the configured roles; do not expose them as guest methods.
 
