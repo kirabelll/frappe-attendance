@@ -1,0 +1,1 @@
+recursive-include frappe_attendance *.json *.csv *.js *.css *.html *.py

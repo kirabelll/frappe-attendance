@@ -1,0 +1,23 @@
+{
+ "doctype": "DocType",
+ "name": "TAF BioTime Transaction",
+ "module": "TAF Attendance",
+ "autoname": "field:source_id",
+ "fields": [
+  {"fieldname": "source_id", "fieldtype": "Data", "label": "BioTime Transaction ID", "reqd": 1, "unique": 1, "in_list_view": 1},
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Employee", "options": "Employee", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "punch_time", "fieldtype": "Datetime", "label": "Punch Time", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "punch_state", "fieldtype": "Data", "label": "Punch State"},
+  {"fieldname": "device_id", "fieldtype": "Data", "label": "Device ID"},
+  {"fieldname": "raw_payload", "fieldtype": "Code", "label": "Raw Payload", "options": "JSON"},
+  {"fieldname": "employee_checkin", "fieldtype": "Link", "label": "Employee Checkin", "options": "Employee Checkin", "read_only": 1}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "HR Manager", "read": 1}
+ ],
+ "sort_field": "punch_time",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "engine": "InnoDB"
+}
