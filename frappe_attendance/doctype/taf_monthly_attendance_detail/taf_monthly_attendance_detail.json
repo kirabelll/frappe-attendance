@@ -1,0 +1,77 @@
+{
+ "doctype": "DocType",
+ "name": "TAF Monthly Attendance Detail",
+ "module": "TAF Attendance",
+ "istable": 1,
+ "editable_grid": 1,
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "fetch_from": "employee.department",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "attendance_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "clock_in",
+   "fieldtype": "Time",
+   "label": "Clock In",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "clock_out",
+   "fieldtype": "Time",
+   "label": "Clock Out",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "working_hours",
+   "fieldtype": "Float",
+   "label": "Working Hours",
+   "precision": "2"
+  },
+  {
+   "fieldname": "late_minutes",
+   "fieldtype": "Int",
+   "label": "Late Minutes",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Present\nLate\nAbsent",
+   "default": "Present",
+   "in_list_view": 1
+  }
+ ],
+ "sort_field": "attendance_date",
+ "sort_order": "ASC",
+ "engine": "InnoDB"
+}

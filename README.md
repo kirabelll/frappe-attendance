@@ -18,7 +18,7 @@ Whitelisted methods under `/api/method/frappe_attendance.api` provide connection
 
 ## Project analysis and scope
 
-The repository's current backend is a Django REST service around a ZKBioTime client, with an independent React frontend. This app ports the core device connection, employee lookup, punch normalization, late detection (08:30 default) and daily attendance reporting into native Frappe concepts: Employee Checkin and Employee. It does not port the Django admin/database or duplicate ERPNext HR records. Device credentials belong in the singleton settings document and are encrypted using Frappe's password field handling.
+The repository's current backend is a Django REST service around a ZKBioTime client, with an independent React frontend. This app ports the core device connection, employee lookup, punch normalization, late detection (08:15 cutoff after a 15-minute grace period from 08:00) and daily attendance reporting into native Frappe concepts: Employee Checkin and Employee. It does not port the Django admin/database or duplicate ERPNext HR records. Device credentials belong in the singleton settings document and are encrypted using Frappe's password field handling.
 
 ## Development
 

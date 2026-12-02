@@ -10,7 +10,7 @@
   {"fieldname": "biotime_url", "fieldtype": "Data", "label": "BioTime URL", "reqd": 1, "default": "http://localhost:8002"},
   {"fieldname": "username", "fieldtype": "Data", "label": "Username", "reqd": 1},
   {"fieldname": "password", "fieldtype": "Password", "label": "Password", "reqd": 1},
-  {"fieldname": "late_threshold", "fieldtype": "Time", "label": "Late Threshold", "default": "08:30:00"},
+  {"fieldname": "late_threshold", "fieldtype": "Time", "label": "Late Threshold", "default": "08:15:00", "description": "Arrivals after 08:15 are late; late minutes are counted from 08:15."},
   {"fieldname": "employee_section", "fieldtype": "Section Break", "label": "Employee Mapping"},
   {"fieldname": "employee_code_field", "fieldtype": "Data", "label": "ERPNext Employee Field for BioTime Code", "default": "attendance_device_id", "reqd": 1, "description": "Use Employee.attendance_device_id or another Employee field containing the BioTime emp_code."},
   {"fieldname": "sync_enabled", "fieldtype": "Check", "label": "Enable Scheduled Sync", "default": 0},

@@ -1,1 +1,2 @@
 
+frappe_attendance.patches.v1_0.update_default_late_threshold
