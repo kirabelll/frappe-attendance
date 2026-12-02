@@ -1,0 +1,29 @@
+# Frappe Attendance - Build with Node.js 12 (UNSUPPORTED)
+# Use ONLY if you cannot upgrade host Node.js
+# ⚠️ Base image is deprecated, no security updates
+
+FROM node:12-bullseye-slim
+
+# Install Python 3.10 for bench
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 python3.10-venv python3.10-dev \
+    build-essential libssl-dev libffi-dev \
+    git curl gnupg2 \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Pin npm to v8 (v9+ drops Node 12 support)
+RUN npm install -g npm@8 yarn
+
+# Verify versions
+RUN node --version && npm --version && yarn --version && python3.10 --version
+
+# Install bench
+RUN pip3 install --no-cache-dir frappe-bench
+
+WORKDIR /workspace
+
+# Copy patch script
+COPY patch_node12.sh ./
+RUN chmod +x patch_node12.sh
+
+CMD ["bash"]
